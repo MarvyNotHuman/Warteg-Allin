@@ -8,7 +8,7 @@ Data gizi diambil dari dataset **"Indonesian Food and Drink Nutrition Dataset"**
 
 Tautan: <https://www.kaggle.com/datasets/anasfikrihanif/indonesian-food-and-drink-nutrition-dataset>
 
-Menurut keterangan pada dataset tersebut, datanya berasal dari Tabel Komposisi Pangan Indonesia (TKPI) yang diterbitkan Kementerian Kesehatan RI (panganku.org), lalu dibersihkan dan ditambahi tautan gambar oleh pengunggah. File yang kami gunakan: `Nutrisi_pangan_Indonesia.xlsx`.
+Menurut keterangan pada dataset tersebut, datanya berasal dari Tabel Komposisi Pangan Indonesia (TKPI) yang diterbitkan Kementerian Kesehatan RI (panganku.org), lalu dibersihkan dan ditambahi tautan sumber serta data harga pasar dari Shopee dan GoFood.
 
 Kolom yang dipakai: `id`, `name`, `calories` (kkal), `proteins` (g), `carbohydrate` (g). Kolom `fat` (lemak) dan `image` tidak dipakai dalam perhitungan.
 
@@ -26,11 +26,11 @@ Kami hanya mengambil **7 menu dari 1.346 data**, sehingga **tidak** mewakili sel
 | 1219 | Telur Ayam dadar | 251,0         | 16,3        | 1,4             |
 | 1234 | Tempe Goreng     | 328,0         | 18,4        | 12,8            |
 
-Catatan: nilai gizi makanan olahan (goreng/tumis) bergantung pada cara masak, jumlah minyak, dan ukuran porsi, sehingga dapat berbeda dari kondisi nyata. Dataset memiliki banyak varian untuk jenis makanan yang sama (misalnya ayam goreng); kami memilih satu varian per menu.
+Catatan: nilai gizi makanan olahan (goreng/tumis) bergantung pada cara masak, jumlah minyak, dan ukuran porsi, sehingga dapat berbeda dari kondisi nyata. Dataset memiliki banyak varian untuk jenis makanan yang sama; pilihan yang digunakan adalah varian yang paling mendekati kondisi warteg.
 
 ## 3. Harga
 
-Harga pada program ini adalah **asumsi / data ilustrasi, bukan data pasar asli**. Harga warteg yang sebenarnya berbeda menurut kota, wilayah, dan warung. Jangan gunakan "estimasi biaya" dari program ini sebagai acuan belanja sebenarnya.
+Harga pada program ini adalah **asumsi / data ilustrasi, bukan data pasar asli**. Harga warteg yang sebenarnya berbeda menurut kota, wilayah, dan warung. Jangan gunakan "estimasi biaya" dari program sebagai acuan harga pasti.
 
 ## 4. Satuan
 
@@ -48,29 +48,29 @@ Rentang target gizi harian yang kami anggap normal dan sebaiknya dimasukkan peng
 | Protein     | 50 – 100 gram      |
 | Karbohidrat | 200 – 300 gram     |
 
-Rentang ini disederhanakan dari rentang umum kebutuhan gizi dewasa (rujukan: Angka Kecukupan Gizi/AKG Kemenkes RI), bukan anjuran medis. Kebutuhan sebenarnya berbeda tiap orang (usia, jenis kelamin, berat badan, aktivitas, kondisi kesehatan).
+Rentang ini disederhanakan dari rentang umum kebutuhan gizi dewasa (rujukan: Angka Kecukupan Gizi/AKG Kemenkes RI), bukan anjuran medis. Kebutuhan sebenarnya berbeda tiap orang (usia, jenis kelamin, aktivitas, kondisi kesehatan, dan lain-lain).
 
 **Catatan penting:**
 
-- Tidak semua kombinasi target di dalam rentang di atas menghasilkan solusi. Dengan 7 menu yang tersedia, target di sekitar bagian tengah rentang umumnya menghasilkan porsi yang wajar. Tetapi pada bagian tepi rentang, program dapat menampilkan "Target Gizi Tidak Dapat Dicapai" atau menghasilkan porsi yang tidak realistis.
+- Tidak semua kombinasi target di dalam rentang di atas menghasilkan solusi. Dengan 7 menu yang tersedia, target di sekitar bagian tengah rentang umumnya menghasilkan porsi yang wajar. Tetapi pada beberapa target, solusi dapat menghasilkan porsi ekstrem atau kombinasi yang tidak memadai.
 - Program masih dapat menerima masukan di luar rentang normal (contoh: kalori 500 – 4.000 kkal, protein 10 – 250 g, karbohidrat 20 – 600 g), tetapi hasilnya tidak dijamin wajar.
 
 ## 6. Cara Menjalankan
 
-Pastikan file `app.py` dan `menu_warteg_kos.csv` berada di folder yang sama.
+Pastikan file `Main.py` dan `Dataset_Warteg_Allin.csv` berada di folder yang sama.
 
 ```bash
 pip install streamlit pandas numpy sympy
-python -m streamlit run app.py
+python -m streamlit run Main.py
 ```
 
 ## 7. Keterbatasan Metode (Penting)
 
-1. Program memodelkan target gizi sebagai sistem persamaan linear **A·x = b** (kalori, protein, karbohidrat harus tepat sama dengan target). Karena itu sering tidak ada kombinasi yang wajar, dan dapat muncul porsi yang tidak masuk akal (misalnya sayur dalam jumlah kilogram) atau pesan "Target Gizi Tidak Dapat Dicapai" / "Kombinasi Menu Tidak Seimbang".
-2. Pencarian biaya termurah memakai grid (1–2 variabel bebas) atau 50.000 sampel acak (3 variabel bebas atau lebih), **bukan optimasi eksak**. Hasilnya merupakan pendekatan dan bisa lebih mahal daripada solusi terbaik sebenarnya, terutama saat jumlah menu yang dipilih banyak.
+1. Program memodelkan target gizi sebagai sistem persamaan linear **A·x = b** (kalori, protein, karbohidrat harus tepat sama dengan target). Karena itu sering tidak ada kombinasi yang wajar, dan program dapat menampilkan status "INKONSISTEN" atau "PORSI NEGATIF".
+2. Pencarian biaya termurah memakai grid (1–2 variabel bebas) atau 50.000 sampel acak (3 variabel bebas atau lebih), **bukan optimasi eksak**. Hasilnya merupakan pendekatan dan bisa lebih mahal dari kombinasi lain yang lebih kecil porsi atau lebih mahal dalam penyelesaian linear.
 3. Program tidak memperhitungkan lemak, serat, gula, natrium, vitamin, mineral, alergi, pantangan, ataupun batas wajar porsi per menu.
 4. Budget hanya menjadi pembanding hasil; program tidak menjamin hasilnya masuk dalam budget.
 
 ## 8. Bukan Saran Medis
 
-Program ini dibuat untuk tujuan pembelajaran (penerapan aljabar linear: eliminasi Gauss-Jordan, ruang null, dan solusi parametrik). Keluaran program **bukan pengganti saran dokter atau ahli gizi**. Konsultasikan dengan tenaga kesehatan sebelum mengubah pola makan, terutama bila memiliki kondisi medis.
+Program ini dibuat untuk tujuan pembelajaran (penerapan aljabar linear: eliminasi Gauss-Jordan, ruang null, dan solusi parametrik). Keluaran program **bukan pengganti saran dokter atau ahli gizi** dan tidak boleh dianggap sebagai rencana makan, diagnosis, atau rekomendasi medis.
