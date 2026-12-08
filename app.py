@@ -436,7 +436,6 @@ with tab_auto:
         render_math_details_expander(chosen_sub, chosen_res)
 
 with tab_demo:
-    st.info("Pilih 3 sampai 6 menu di bawah ini untuk menguji kombinasi tertentu atau mendemokan kasus matriks di depan dosen.")
     available_names = df_menu["name"].tolist()
     selected_menus = st.multiselect(
         "Pilih Menu Warteg:",
