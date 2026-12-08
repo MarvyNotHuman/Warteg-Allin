@@ -52,12 +52,12 @@ st.markdown("""
 
 @st.cache_data
 def load_data():
-    return pd.read_csv("menu_warteg_kos.csv")
+    return pd.read_csv("Dataset_Warteg_Allin.csv")
 
 try:
     df_menu = load_data()
 except FileNotFoundError:
-    st.error("File `menu_warteg_kos.csv` tidak ditemukan! Pastikan file berada di folder yang sama dengan aplikasi ini.")
+    st.error("File `Dataset_Warteg_Allin.csv` tidak ditemukan! Pastikan file berada di folder yang sama dengan aplikasi ini.")
     st.stop()
 
 # Konversi berat (gram) menjadi estimasi takaran warteg yang mudah dipahami
@@ -299,10 +299,10 @@ def render_math_details_expander(sub_df, res):
         menu_names = [m.strip() for m in sub_df["name"]]
         st.caption(
             "Catatan satuan: Setiap variabel $x_j$ menyatakan **faktor pengali per 100 gram makanan** "
-            "(contoh: $x_1 = 2{,}50$ berarti $2{,}50 \\times 100\\text{ g} = 250\\text{ gram}$)."
+            "(contoh: $x_1 = 2{,}50$ berarti $2{,}50 \times 100\text{ g} = 250\text{ gram}$)."
         )
 
-        st.markdown("**1. Matriks Koefisien Nutrisi $A$ (per 100g) & Vektor Target $\\mathbf{b}$**")
+        st.markdown("**1. Matriks Koefisien Nutrisi $A$ (per 100g) & Vektor Target $\mathbf{b}$**")
         mat_df = pd.DataFrame(
             res["A_np"],
             index=["Kalori (kkal)", "Protein (g)", "Karbohidrat (g)"],
